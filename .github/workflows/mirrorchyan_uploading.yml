@@ -16,7 +16,7 @@ jobs:
       - uses: MirrorChyan/uploading-action@v1
         with:
           filetype: latest-release
-          filename: "ok-script-app-win32-China-setup-*.exe"
+          filename: "ok-script-app-win32-China-full-*.zip" # update package; MirrorChyan derives incremental zips from it
           mirrorchyan_rid: ok-script-app
           tag: ${{ inputs.tag }}
 

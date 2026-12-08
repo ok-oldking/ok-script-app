@@ -11,6 +11,12 @@ profiles:
     pip_args: "--no-deps"
     use_pythonw: true
     show_add_defender: true
+    update: # update packages (package_update in build.yml): MirrorChyan first, needs the user's CDK to download
+      sources:
+        - type: mirrorchyan
+          rid: "ok-script-app"
+        - type: github
+          repo: "ok-oldking/ok-script-app"
     # PYTHONPATH: "your/default/path" # Optional, will be "" if missing
 
   - name: "Global"
@@ -18,3 +24,7 @@ profiles:
     main_script: "main.py"
     requirements: "requirements.txt"
     pip_args: "--no-deps"
+    update: # update packages from GitHub releases
+      sources:
+        - type: github
+          repo: "ok-oldking/ok-script-app"

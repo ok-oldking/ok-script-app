@@ -83,6 +83,8 @@ jobs:
         uses: ok-oldking/pyappify-action@master #使用pyappify打包exe
         with:
           add_version_name: true
+          package_zip: true # portable archives: they update from the update packages
+          package_update: true # full and incremental zips per profile, for updates without git and pip
 
       - name: Release
         uses: softprops/action-gh-release@v2

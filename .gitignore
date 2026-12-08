@@ -68,3 +68,6 @@ pip-log.txt
 pip-delete-this-directory.txt
 autohelper
 working_images/
+
+# MirrorChyan test CDKs
+mirrorchyan-cdk.txt
