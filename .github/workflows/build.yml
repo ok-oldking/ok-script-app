@@ -83,8 +83,7 @@ jobs:
         uses: ok-oldking/pyappify-action@master #使用pyappify打包exe
         with:
           add_version_name: true
-          package_zip: true # portable archives: they update from the update packages
-          package_update: true # full and incremental zips per profile, for updates without git and pip
+          package_update: true # full zip per profile: the portable download, and updates without git and pip
 
       - name: Release
         uses: softprops/action-gh-release@v2
@@ -97,7 +96,7 @@ jobs:
             ### 下载包说明
               * [ok-script-app-win32-China-setup-${{ env.APP_VERSION }}.exe](https://github.com/ok-oldking/ok-script-app/releases/download/${{ github.ref_name }}/ok-script-app-win32-China-setup-${{ env.APP_VERSION }}.exe) 完整安装包, 更新使用阿里云+腾讯CNB.
               * [ok-script-app-win32-Global-setup-${{ env.APP_VERSION }}.exe](https://github.com/ok-oldking/ok-script-app/releases/download/${{ github.ref_name }}/ok-script-app-win32-Global-setup-${{ env.APP_VERSION }}.exe) full package with dependencies, using GitHub and PyPi as update source
-              * ok-script-app-win32-China/Global-${{ env.APP_VERSION }}.7z 便携包 / portable archive: 解压后运行 ok-script-app.cmd, 运行 ok-script-app-updater.cmd 增量更新 (Mirror酱 CD-KEY: ok-script-app-updater.cmd --cdk <CD-KEY>) / unpack, run ok-script-app.cmd, update with ok-script-app-updater.cmd
+              * ok-script-app-win32-China/Global-full-${{ github.ref_name }}.zip 便携包 / portable archive: 解压后运行 ok-script-app.cmd, 运行 ok-script-app-updater.cmd 增量更新 (Mirror酱 CD-KEY: ok-script-app-updater.cmd --cdk <CD-KEY>) / unpack, run ok-script-app.cmd, update with ok-script-app-updater.cmd
             ### 如果无法下载或下载慢, 可以使用其他下载源
               * [Mirror酱下载渠道](https://mirrorchyan.com/zh/projects?rid=ok-script-app&source=ok-script-app-release), 国内网页直链, 下载需要购买CD-KEY, 已有Mirror酱CD-KEY可免费下载
               * [夸克网盘](https://pan.quark.cn/s/a1052cec4d13), 免费, 但需要注册并下载夸克网盘客户端
