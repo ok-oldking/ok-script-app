@@ -65,7 +65,7 @@ ok-d3dshot==0.1.5
     # via ok-script
 ok-pyside-minimal==6.12.0.post2
     # via ok-script
-ok-script[adb, default, ocr, qt]==3.0.19
+ok-script[adb, default, ocr, qt]==3.0.22
     # via ok-script-app (pyproject.toml)
 onnxocr-ppocrv6==0.0.1
     # via ok-script
@@ -91,7 +91,7 @@ psutil==7.2.2
     # via
     #   ok-script
     #   pycaw
-pyappify[standalone]==1.0.24
+pyappify[standalone]==1.0.25
     # via
     #   ok-script-app (pyproject.toml)
     #   ok-script
