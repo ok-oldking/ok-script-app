@@ -7,7 +7,7 @@ dependencies = []
 [project.optional-dependencies]
 # ok-script 3 provides the Qt UI through ok-pyside-minimal.
 qt = [
-    "ok-script[adb,default,ocr,qt]==3.0.22",
+    "ok-script[adb,default,ocr,qt]==3.0.23",
     # 1.0.25+ applies update packages (package_update in build.yml) and checks MirrorChyan CDKs.
     "pyappify[standalone]>=1.0.25",
     "openvino",
