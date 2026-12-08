@@ -91,7 +91,7 @@ psutil==7.2.2
     # via
     #   ok-script
     #   pycaw
-pyappify[standalone]==1.0.26
+pyappify[standalone]==1.0.27
     # via
     #   ok-script-app (pyproject.toml)
     #   ok-script

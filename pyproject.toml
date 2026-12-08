@@ -9,7 +9,7 @@ dependencies = []
 qt = [
     "ok-script[adb,default,ocr,qt]==3.0.23",
     # 1.0.26+ applies update packages (package_update in build.yml), reading only the changed files from the full package.
-    "pyappify[standalone]>=1.0.26",
+    "pyappify[standalone]>=1.0.27",
     "openvino",
     "opencv-python",
 ]
