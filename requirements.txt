@@ -57,12 +57,14 @@ mouse==0.7.1
     # via ok-script
 numpy==2.5.4
     # via
+    #   ok-opencv-minimal
     #   ok-script
-    #   opencv-python
-    #   openvino
+    #   openvino-minimal
     #   shapely
 ok-d3dshot==0.1.5
     # via ok-script
+ok-opencv-minimal==5.1.0.95
+    # via ok-script-app (pyproject.toml)
 ok-pyside-minimal==6.12.0.post2
     # via ok-script
 ok-script[adb, default, ocr, qt]==3.0.23
@@ -71,14 +73,12 @@ onnxocr-ppocrv6==0.0.1
     # via ok-script
 opencc==1.2.0
     # via ok-script
-opencv-python==5.0.0.93
-    # via ok-script-app (pyproject.toml)
 opentelemetry-api==1.45.2
     # via mcp
-openvino==2026.4.1
+openvino-minimal==2026.5.1
     # via ok-script-app (pyproject.toml)
 openvino-telemetry==2025.2.0
-    # via openvino
+    # via openvino-minimal
 packaging==26.3
     # via deprecation
 pillow==13.0.0

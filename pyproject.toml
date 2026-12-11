@@ -10,8 +10,8 @@ qt = [
     "ok-script[adb,default,ocr,qt]==3.0.23",
     # 1.0.26+ applies update packages (package_update in build.yml), reading only the changed files from the full package.
     "pyappify[standalone]>=1.0.28",
-    "openvino",
-    "opencv-python",
+    "openvino-minimal",
+    "ok-opencv-minimal",
 ]
 # Compatibility alias: the web frontend was removed in ok-script 3.
 web = ["ok-script-app[qt]"]
