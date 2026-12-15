@@ -30,14 +30,16 @@
 
 更新其中的 `owner`、`repo`、`mirrorchyan_rid` 和安装包文件名，保留 `build.yml` 中触发这两个工作流的步骤，并配置 `MirrorChyanUploadToken`。
 
-上传工作流使用同一个 RID `ok-script-app` 发布两个 China 文件。
+本测试项目使用同一个 RID `ok-script-app` 上传两个 China 文件。上传成功不会自动更改网页下载所指向的文件。
 
 | 用途 | 发布文件 | 系统 | 架构 |
 | --- | --- | --- | --- |
-| 网页安装包 | `ok-script-app-win32-China-setup-*-http-update.exe` | `win` | `x64` |
-| 便携版更新 | `ok-script-app-win32-China-full-*.zip` | 留空 | 留空 |
+| HTTP 安装包 | `ok-script-app-win32-China-setup-*-http-update.exe` | `win` | `x64` |
+| HTTP 安装版与便携版更新 | `ok-script-app-win32-China-full-*.zip` | 留空 | 留空 |
 
-请联系 Mirror酱将网页下载指向 `win/x64`。请在 `pyappify.yml` 的 China 更新源中继续省略 `os` 和 `arch`。HTTP 安装版与便携版共用 ZIP 更新包。China 支持 Mirror酱和 GitHub，Global 使用 GitHub。原版安装包继续使用 Git 和 pip。没有生成 HTTP 安装包时只上传 ZIP。
+根据 [Mirror酱常见问题](https://github.com/MirrorChyan/docs/blob/main/FAQ.md)，正式接入时 ZIP 和 EXE 需使用独立的 RID。请联系 Mirror酱分配安装包 RID 并将其关联到网页下载。仅在上传安装包时使用该 RID。请保留原有 ZIP 的 RID，并在 `pyappify.yml` 的 China 更新源中继续省略 `os` 和 `arch`，确保旧客户端仍能获取 ZIP。
+
+China 支持 Mirror酱和 GitHub，Global 使用 GitHub。原版安装包继续使用 Git 和 pip。没有生成 HTTP 安装包时只上传 ZIP。
 
 如某个版本已上传 ZIP，可手动运行 `mirrorchyan_uploading.yml`，指定该版本的标签并选择 `setup`，仅补传安装包。
 

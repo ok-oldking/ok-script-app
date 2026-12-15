@@ -30,14 +30,16 @@ Keep and update:
 
 Replace `owner`, `repo`, `mirrorchyan_rid`, and installer filenames. Keep the dispatch step in `build.yml` and configure `MirrorChyanUploadToken`.
 
-The upload workflow publishes two China artifacts under the `ok-script-app` RID.
+This test project uploads two China artifacts under the `ok-script-app` RID. A successful upload does not change the website's download selection.
 
 | Purpose | Release file | OS | Architecture |
 | --- | --- | --- | --- |
-| Website installer | `ok-script-app-win32-China-setup-*-http-update.exe` | `win` | `x64` |
-| Portable updates | `ok-script-app-win32-China-full-*.zip` | empty | empty |
+| HTTP installer | `ok-script-app-win32-China-setup-*-http-update.exe` | `win` | `x64` |
+| HTTP and portable updates | `ok-script-app-win32-China-full-*.zip` | empty | empty |
 
-Ask MirrorChyan to point the website download at `win/x64`. Keep both platform fields unset in the China update source in `pyappify.yml`. The HTTP installer and portable ZIP use the same package updates. China supports MirrorChyan and GitHub. Global uses GitHub. The original setup EXE keeps Git and pip. Builds without an HTTP installer only upload the ZIP.
+For production, the [MirrorChyan FAQ](https://github.com/MirrorChyan/docs/blob/main/FAQ.md) calls for separate RIDs for ZIP and EXE files. Ask MirrorChyan to assign an installer RID and link it to the website. Configure that RID only for the setup upload. Keep the existing ZIP RID and leave both platform fields unset in the China update source in `pyappify.yml` so existing clients keep receiving ZIPs.
+
+China supports MirrorChyan and GitHub. Global uses GitHub. The original setup EXE keeps Git and pip. Builds without an HTTP installer only upload the ZIP.
 
 For a release that already has a ZIP, run `mirrorchyan_uploading.yml` with the release tag and select `setup` to upload only the installer.
 
