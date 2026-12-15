@@ -21,7 +21,7 @@ jobs:
       matrix:
         include:
           - artifact: setup
-            filename: 'ok-script-app-win32-China-setup-*.exe'
+            filename: 'ok-script-app-win32-China-setup-*-http-update.exe'
             os: win
             arch: x64
           # Released clients omit both parameters. Keep this ZIP on the original resource.
