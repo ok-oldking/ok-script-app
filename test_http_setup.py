@@ -27,6 +27,11 @@ try:
         assert importlib.util.find_spec(mod) is None, mod
     import ok
     import original_entry
+    from ok.ui.qt.about.MirrorChyan import setup_mirrorchyan
+    info = setup_mirrorchyan(original_entry.config, pyappify)
+    expected = ["mirrorchyan", "github"] if pyappify.app_profile == "China" else ["github"]
+    assert pyappify.get_update_sources()["sources"] == expected
+    assert bool(info) == (pyappify.app_profile == "China")
     result = [pyappify.app_version, pyappify.app_profile]
 except BaseException:
     result = traceback.format_exc()
