@@ -80,9 +80,9 @@ jobs:
 
       - name: Build with PyAppify Action
         id: build-app
-        uses: ok-oldking/pyappify-action@e023d07666daf58c3fd05f682ac66a35fd8f9a8e
+        uses: ok-oldking/pyappify-action@eb849b450811834e085e3caa3121fff3bbcf6112
         with:
-          version: v2.0.0-beta.1
+          version: v2.0.0-beta.2
           add_version_name: true
           package_update: true # full zip per profile: the portable download, and updates without git and pip
 
@@ -100,6 +100,7 @@ jobs:
               * ok-script-app-win32-China/Global-full-${{ github.ref_name }}.zip 便携包 / portable archive
                 * 解压后运行 ok-script-app.exe 或 ok-script-app.cmd，运行 ok-script-app-updater.cmd 增量更新。旧版升级后先运行一次 ok-script-app.cmd 即可添加 EXE。
                 * Extract the ZIP and run ok-script-app.exe or ok-script-app.cmd. Use ok-script-app-updater.cmd to update. After upgrading a CMD-only copy, run ok-script-app.cmd once to add the EXE.
+                * 修复受管理的文件 / Verify and repair managed files with `ok-script-app-updater.cmd --repair`.
                 * Mirror酱 CD-KEY `ok-script-app-updater.cmd --cdk <CD-KEY>`
             ### 如果无法下载或下载慢, 可以使用其他下载源
               * [Mirror酱下载渠道](https://mirrorchyan.com/zh/projects?rid=ok-script-app&source=ok-script-app-release), 国内网页直链, 下载需要购买CD-KEY, 已有Mirror酱CD-KEY可免费下载
