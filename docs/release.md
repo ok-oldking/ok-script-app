@@ -34,10 +34,10 @@
 
 | 用途 | 发布文件 | 系统 | 架构 |
 | --- | --- | --- | --- |
-| 网页安装包 | `ok-script-app-win32-China-setup-*.exe` | `win` | `x64` |
+| 网页安装包 | `ok-script-app-win32-China-setup-*-http-update.exe` | `win` | `x64` |
 | 便携版更新 | `ok-script-app-win32-China-full-*.zip` | 留空 | 留空 |
 
-请联系 Mirror酱将网页下载指向 `win/x64`。单独上传 EXE 不会切换网页下载入口。请在 `pyappify.yml` 的 China 更新源中继续省略 `os` 和 `arch`，以便现有便携版获取完整或增量 ZIP。安装版使用 Git 和 pip 更新。Global 版本使用 GitHub。
+请联系 Mirror酱将网页下载指向 `win/x64`。请在 `pyappify.yml` 的 China 更新源中继续省略 `os` 和 `arch`。HTTP 安装版与便携版共用 ZIP 更新包。China 支持 Mirror酱和 GitHub，Global 使用 GitHub。原版安装包继续使用 Git 和 pip。没有生成 HTTP 安装包时只上传 ZIP。
 
 如某个版本已上传 ZIP，可手动运行 `mirrorchyan_uploading.yml`，指定该版本的标签并选择 `setup`，仅补传安装包。
 
