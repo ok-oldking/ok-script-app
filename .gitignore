@@ -71,3 +71,6 @@ working_images/
 
 # MirrorChyan test CDKs
 mirrorchyan-cdk.txt
+
+# Local launcher builds and disposable update tests
+/pyappify_dist/
