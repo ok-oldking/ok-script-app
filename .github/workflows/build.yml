@@ -80,11 +80,14 @@ jobs:
 
       - name: Build with PyAppify Action
         id: build-app
-        uses: ok-oldking/pyappify-action@eb849b450811834e085e3caa3121fff3bbcf6112
+        uses: ok-oldking/pyappify-action@ec7cfb7c42a03cd3488dc85a453c7a80f538d9cc
         with:
           version: v2.0.0-beta.2
           add_version_name: true
-          package_update: true # full zip per profile: the portable download, and updates without git and pip
+          package_update: true # HTTP setup and portable ZIP share one update manifest per profile
+
+      - name: Verify Git and HTTP installers and launch the HTTP wrapper
+        run: python test_http_setup.py pyappify_dist
 
       - name: Release
         uses: softprops/action-gh-release@v2
@@ -95,6 +98,8 @@ jobs:
             ###  更新日志 ${{ steps.sync.outputs.start_tag }} -> ${{ steps.sync.outputs.end_tag }}:
               ${{ steps.sync.outputs.changes_with_asterisk }}          
             ### 下载包说明
+              * [China HTTP 安装包](https://github.com/ok-oldking/ok-script-app/releases/download/${{ github.ref_name }}/ok-script-app-win32-China-setup-${{ env.APP_VERSION }}-http-update.exe) 使用 Mirror酱或 GitHub ZIP 更新，无需 Git 和 pip。
+              * [Global HTTP installer](https://github.com/ok-oldking/ok-script-app/releases/download/${{ github.ref_name }}/ok-script-app-win32-Global-setup-${{ env.APP_VERSION }}-http-update.exe) uses GitHub ZIP updates without Git or pip.
               * [ok-script-app-win32-China-setup-${{ env.APP_VERSION }}.exe](https://github.com/ok-oldking/ok-script-app/releases/download/${{ github.ref_name }}/ok-script-app-win32-China-setup-${{ env.APP_VERSION }}.exe) 完整安装包, 更新使用阿里云+腾讯CNB.
               * [ok-script-app-win32-Global-setup-${{ env.APP_VERSION }}.exe](https://github.com/ok-oldking/ok-script-app/releases/download/${{ github.ref_name }}/ok-script-app-win32-Global-setup-${{ env.APP_VERSION }}.exe) full package with dependencies, using GitHub and PyPi as update source
               * ok-script-app-win32-China/Global-full-${{ github.ref_name }}.zip 便携包 / portable archive

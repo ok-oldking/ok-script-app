@@ -6,6 +6,10 @@ ok-script-app is a Python automation project template built on [ok-script](https
 
 The template includes task examples, OCR, template matching, configuration widgets, tests, i18n, EXE packaging, and update/release configuration. It is a starter project and feature demo, not a finished automation tool for a specific game.
 
+## Windows installers
+
+Choose the installer ending in `-http-update.exe` for updates without Git or pip. China uses MirrorChyan with GitHub fallback. Global uses GitHub. The original setup EXE keeps Git and pip. Each variant has its own installation directory and uninstall entry.
+
 ## Windows portable build
 
 Download the China or Global full ZIP from [Releases](https://github.com/ok-oldking/ok-script-app/releases). Extract it and run `ok-script-app.exe` or `ok-script-app.cmd`. Use `ok-script-app-updater.cmd` for updates. If you upgraded a CMD-only copy, run `ok-script-app.cmd` once after updating to add the EXE.

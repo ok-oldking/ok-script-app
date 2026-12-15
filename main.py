@@ -1,8 +1,9 @@
 import logging
+from pathlib import Path
 
 import ok
 import pyappify
-from ok.util.GlobalConfig import CREATE_DESKTOP_SHORTCUT, basic_options
+from ok.util.GlobalConfig import CREATE_DESKTOP_SHORTCUT, CREATE_START_MENU_SHORTCUT, basic_options
 from src.config import config
 
 
@@ -15,12 +16,16 @@ LEGACY_LAUNCHERS = (
 
 
 def configure_shortcuts(app):
-    """Leave the desktop link to setup when running a managed installation."""
-    if pyappify.pyappify_executable:
+    """Keep NSIS shortcuts pointing at the installed EXE for either setup variant."""
+    path = getattr(pyappify, "app_json_path", None)
+    http_setup = path and Path(path).with_name("pyappify-http-setup.json").is_file()
+    if pyappify.pyappify_executable or http_setup:
         options = app.global_config.get_config(basic_options)
-        options[CREATE_DESKTOP_SHORTCUT] = False
         registered = app.global_config.config_options[basic_options.name]
-        registered.config_type[CREATE_DESKTOP_SHORTCUT] = {'hidden': True}
+        keys = (CREATE_DESKTOP_SHORTCUT, CREATE_START_MENU_SHORTCUT) if http_setup else (CREATE_DESKTOP_SHORTCUT,)
+        for key in keys:
+            options[key] = False
+            registered.config_type[key] = {'hidden': True}
 
 
 if __name__ == '__main__':

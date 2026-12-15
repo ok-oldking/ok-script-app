@@ -67,7 +67,7 @@ ok-opencv-minimal==5.1.0.95
     # via ok-script-app (pyproject.toml)
 ok-pyside-minimal==6.12.0.post2
     # via ok-script
-ok-script[adb, default, ocr, qt]==3.0.23
+ok-script[adb, default, ocr, qt]==3.0.27b7
     # via ok-script-app (pyproject.toml)
 onnxocr-ppocrv6==0.0.1
     # via ok-script
@@ -172,3 +172,5 @@ urllib3==2.8.0
     #   requests
 uvicorn==0.54.0
     # via mcp
+websockets==17.4
+    # via ok-script
