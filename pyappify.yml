@@ -15,6 +15,7 @@ profiles:
       sources:
         - type: mirrorchyan
           rid: "ok-script-app"
+          # Omit os and arch for ZIP updates. win/x64 serves the setup EXE.
         - type: github
           repo: "ok-oldking/ok-script-app"
     # PYTHONPATH: "your/default/path" # Optional, will be "" if missing
