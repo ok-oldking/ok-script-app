@@ -30,9 +30,16 @@
 
 更新其中的 `owner`、`repo`、`mirrorchyan_rid` 和安装包文件名，保留 `build.yml` 中触发这两个工作流的步骤，并配置 `MirrorChyanUploadToken`。
 
-PyAppify 会在安装包名称中加入发布版本，例如
-`ok-script-app-win32-China-setup-1.1.3.exe`。Mirror酱使用
-`ok-script-app-win32-China-setup-*.exe` 匹配所选版本的安装包。
+上传工作流使用同一个 RID `ok-script-app` 发布两个 China 文件。
+
+| 用途 | 发布文件 | 系统 | 架构 |
+| --- | --- | --- | --- |
+| 网页安装包 | `ok-script-app-win32-China-setup-*.exe` | `win` | `x64` |
+| 便携版更新 | `ok-script-app-win32-China-full-*.zip` | 留空 | 留空 |
+
+请联系 Mirror酱将网页下载指向 `win/x64`。单独上传 EXE 不会切换网页下载入口。请在 `pyappify.yml` 的 China 更新源中继续省略 `os` 和 `arch`，以便现有便携版获取完整或增量 ZIP。安装版使用 Git 和 pip 更新。Global 版本使用 GitHub。
+
+如某个版本已上传 ZIP，可手动运行 `mirrorchyan_uploading.yml`，指定该版本的标签并选择 `setup`，仅补传安装包。
 
 ### 不接入 Mirror酱
 

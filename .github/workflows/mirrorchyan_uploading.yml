@@ -3,20 +3,39 @@ name: mirrorchyan_release
 on:
   workflow_dispatch:
     inputs:
-        tag:
-            default: ''
-            required: false
+      tag:
+        default: ''
+        required: false
+      artifact:
+        description: Upload both on release, or select one to backfill an existing tag
+        type: choice
+        options: [both, setup, zip]
+        default: both
 
 jobs:
   mirrorchyan:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     if: ${{ github.repository_owner == 'ok-oldking' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - artifact: setup
+            filename: 'ok-script-app-win32-China-setup-*.exe'
+            os: win
+            arch: x64
+          # Released clients omit both parameters. Keep this ZIP on the original resource.
+          - artifact: zip
+            filename: 'ok-script-app-win32-China-full-*.zip'
+            os: ''
+            arch: ''
 
     steps:
       - uses: MirrorChyan/uploading-action@v1
+        if: inputs.artifact == 'both' || inputs.artifact == matrix.artifact
         with:
           filetype: latest-release
-          filename: "ok-script-app-win32-China-full-*.zip" # update package; MirrorChyan derives incremental zips from it
+          filename: ${{ matrix.filename }}
           mirrorchyan_rid: ok-script-app
           tag: ${{ inputs.tag }}
 

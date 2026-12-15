@@ -30,9 +30,16 @@ Keep and update:
 
 Replace `owner`, `repo`, `mirrorchyan_rid`, and installer filenames. Keep the dispatch step in `build.yml` and configure `MirrorChyanUploadToken`.
 
-PyAppify adds the release version to installer names, for example
-`ok-script-app-win32-China-setup-1.1.3.exe`. MirrorChyan matches
-`ok-script-app-win32-China-setup-*.exe` within the selected release.
+The upload workflow publishes two China artifacts under the `ok-script-app` RID.
+
+| Purpose | Release file | OS | Architecture |
+| --- | --- | --- | --- |
+| Website installer | `ok-script-app-win32-China-setup-*.exe` | `win` | `x64` |
+| Portable updates | `ok-script-app-win32-China-full-*.zip` | empty | empty |
+
+Ask MirrorChyan to point the website download at `win/x64`. Uploading the EXE alone does not select it on the website. Keep both platform fields unset in the China update source in `pyappify.yml` so existing ZIP clients continue to receive full or incremental ZIPs. Setup installations use Git and pip. Global packages use GitHub.
+
+For a release that already has a ZIP, run `mirrorchyan_uploading.yml` with the release tag and select `setup` to upload only the installer.
 
 ### Without MirrorChyan
 
