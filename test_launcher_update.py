@@ -11,6 +11,7 @@ The test uses the real update repository. It leaves the installation under
 pyappify_dist for inspection. Use a launcher with a dedicated test identifier.
 """
 import argparse
+from importlib.metadata import distributions
 import json
 import os
 from pathlib import Path
@@ -39,6 +40,19 @@ def verify(app, tag):
     assert head == expected, (head, expected)
     assert not (working / ".pip_update_needed.tmp").exists()
     print(f"{tag} at {head}", flush=True)
+    # These releases replace distributions that share cv2 and openvino files.
+    # Imports alone cannot detect stale package records.
+    if tag in {"v1.1.15", "v1.1.16"}:
+        full = {"opencv-python", "openvino"}
+        minimal = {"ok-opencv-minimal", "openvino-minimal"}
+        expected = full if tag == "v1.1.15" else minimal
+        installed = {
+            dist.metadata["Name"].lower().replace("_", "-")
+            for dist in distributions(path=[str(app / "python/Lib/site-packages")])
+        }
+        actual = installed & (full | minimal)
+        assert actual == expected, (expected, actual)
+        print("Installed distributions", sorted(actual), flush=True)
     subprocess.run(
         [app / "python/python.exe", "-sB", "-c",
          "import sys, cv2, openvino; from src.config import config; "
