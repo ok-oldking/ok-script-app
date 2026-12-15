@@ -1,3 +1,5 @@
+import logging
+
 import ok
 import pyappify
 from ok.util.GlobalConfig import CREATE_DESKTOP_SHORTCUT, basic_options
@@ -14,6 +16,12 @@ def configure_shortcuts(app):
 
 
 if __name__ == '__main__':
+    # Older portable updaters only write inside data/apps/ok-script-app.
+    if pyappify.is_package_install():
+        try:
+            pyappify.install_portable_launcher()
+        except (OSError, RuntimeError, ValueError) as error:
+            logging.warning("Could not add the portable launcher. The CMD still works. %s", error)
     app = ok.OK(config)
     configure_shortcuts(app)
     app.start()
