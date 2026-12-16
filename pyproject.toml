@@ -9,7 +9,7 @@ dependencies = []
 qt = [
     "ok-script[adb,default,ocr,qt]==3.0.27b7",
     # Portable EXE and CMD launches both use the package updater.
-    "pyappify[standalone]==1.0.29b2",
+    "pyappify[standalone]==1.0.29",
     "openvino-minimal",
     "ok-opencv-minimal",
 ]

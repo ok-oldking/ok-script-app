@@ -80,9 +80,9 @@ jobs:
 
       - name: Build with PyAppify Action
         id: build-app
-        uses: ok-oldking/pyappify-action@ec7cfb7c42a03cd3488dc85a453c7a80f538d9cc
+        uses: ok-oldking/pyappify-action@b5cdc88a19d855e43e60810f1d93e1638f991323
         with:
-          version: v2.0.0-beta.2
+          version: v2.0.1
           add_version_name: true
           package_update: true # HTTP setup and portable ZIP share one update manifest per profile
 
