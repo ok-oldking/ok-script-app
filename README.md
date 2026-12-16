@@ -6,6 +6,14 @@ ok-script-app 是一个基于 [ok-script](https://github.com/ok-oldking/ok-scrip
 
 这个仓库提供任务示例、OCR、模板匹配、配置控件、测试、i18n、EXE 打包和更新发布配置。它是起步工程和功能演示，不是某个具体游戏的自动化成品。
 
+## Windows 安装版
+
+选择以 `-http-update.exe` 结尾的安装包即可通过 ZIP 更新，无需 Git 或 pip。China 版支持 Mirror酱和 GitHub，Global 版使用 GitHub。原版安装包继续使用 Git 和 pip。两种安装版各自使用独立的安装目录和卸载入口。
+
+## Windows 便携版
+
+从[发布页](https://github.com/ok-oldking/ok-script-app/releases)下载 China 或 Global 的完整 ZIP，解压后运行 `ok-script-app.exe` 或 `ok-script-app.cmd`。使用 `ok-script-app-updater.cmd` 更新。若从只有 CMD 的旧版本升级，请在更新后运行一次 `ok-script-app.cmd` 以添加 EXE。
+
 ## 文档
 
 完整文档已整理为 MkDocs 网站源文件：

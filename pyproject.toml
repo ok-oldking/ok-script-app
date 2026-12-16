@@ -7,9 +7,9 @@ dependencies = []
 [project.optional-dependencies]
 # ok-script 3 provides the Qt UI through ok-pyside-minimal.
 qt = [
-    "ok-script[adb,default,ocr,qt]==3.0.23",
-    # 1.0.26+ applies update packages (package_update in build.yml), reading only the changed files from the full package.
-    "pyappify[standalone]>=1.0.28",
+    "ok-script[adb,default,ocr,qt]==3.0.27b7",
+    # Portable EXE and CMD launches both use the package updater.
+    "pyappify[standalone]==1.0.29",
     "openvino-minimal",
     "ok-opencv-minimal",
 ]
