@@ -14,6 +14,12 @@ Choose the installer ending in `-http-update.exe` for updates without Git or pip
 
 Download the China or Global full ZIP from [Releases](https://github.com/ok-oldking/ok-script-app/releases). Extract it and run `ok-script-app.exe` or `ok-script-app.cmd`. Use `ok-script-app-updater.cmd` for updates. If you upgraded a CMD-only copy, run `ok-script-app.cmd` once after updating to add the EXE.
 
+## Mac (Apple silicon)
+
+Requires macOS 14 or newer. Download the `ok-script-app-mac-arm64-China` or `Global` DMG from the [releases page](https://github.com/ok-oldking/ok-script-app/releases), drag the app to Applications, eject the image and launch the app. Later updates are on the About page. China supports MirrorChyan and GitHub, Global uses GitHub. Downloads from MirrorChyan need a CD-KEY.
+
+Mac and Windows versions may be released separately, so choose the newest release with Mac files. The app is not signed or notarized, so macOS may block the first launch.
+
 ## Documentation
 
 The complete documentation is organized as an MkDocs site:

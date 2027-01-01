@@ -14,6 +14,12 @@ ok-script-app 是一个基于 [ok-script](https://github.com/ok-oldking/ok-scrip
 
 从[发布页](https://github.com/ok-oldking/ok-script-app/releases)下载 China 或 Global 的完整 ZIP，解压后运行 `ok-script-app.exe` 或 `ok-script-app.cmd`。使用 `ok-script-app-updater.cmd` 更新。若从只有 CMD 的旧版本升级，请在更新后运行一次 `ok-script-app.cmd` 以添加 EXE。
 
+## Mac 版（Apple 芯片）
+
+需要 macOS 14 或更高版本。从[发布页](https://github.com/ok-oldking/ok-script-app/releases)下载 `ok-script-app-mac-arm64-China` 或 `Global` 的 DMG，把应用拖到“应用程序”，推出 DMG 后启动，之后在“关于”页面更新。China 版支持 Mirror酱和 GitHub，Global 版使用 GitHub。使用 Mirror酱下载需要 CD-KEY。
+
+Mac 版和 Windows 版可能分开发布，请选择包含 Mac 文件的最新版本。应用没有 Apple 签名和公证，首次打开可能被 macOS 拦截。
+
 ## 文档
 
 完整文档已整理为 MkDocs 网站源文件：
