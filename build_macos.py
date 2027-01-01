@@ -6,8 +6,8 @@ pyappify-macos, Rust stable on PATH:
     python3 build_macos.py v1.2.0 --action ../pyappify-action \\
         --launcher ../pyappify --pyappify-wheel /path/to/pyappify-1.0.30-py3-none-any.whl
 
-The checkout is not changed. Only the files listed in deploy.txt are packaged,
-as in the Windows releases.
+The checkout is not changed. The current commit is packaged, without local
+edits, and only the files listed in deploy.txt, as in the Windows releases.
 """
 import argparse
 from pathlib import Path
@@ -17,6 +17,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parent
+MACOS_FILES = ["pyappify-macos.yml", "requirements-macos.txt"]
 
 
 def replace_once(path, pattern, value):
@@ -27,13 +28,15 @@ def replace_once(path, pattern, value):
 
 
 def stage(target, version, wheel):
-    entries = (ROOT / "deploy.txt").read_text(encoding="utf-8").split()
-    files = subprocess.check_output(["git", "-C", ROOT, "ls-files", "-z", "--", *entries], text=True)
-    for name in filter(None, files.split("\0")):
-        (target / name).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(ROOT / name, target / name)
-    shutil.copy2(ROOT / "pyappify-macos.yml", target / "pyappify.yml")
-    shutil.copy2(ROOT / "requirements-macos.txt", target)
+    # A clone keeps the history that the action turns into release notes.
+    subprocess.run(["git", "clone", "-q", "--shared", ROOT, target], check=True)
+    subprocess.run(["git", "-C", target, "tag", "-f", "--no-sign", version], check=True, stdout=subprocess.DEVNULL)
+    entries = (target / "deploy.txt").read_text(encoding="utf-8").split()
+    listed = subprocess.check_output(["git", "-C", target, "ls-files", "-z"], text=True)
+    for name in filter(None, listed.split("\0")):
+        if not any(name == entry or name.startswith(entry + "/") for entry in entries + MACOS_FILES):
+            (target / name).unlink()
+    (target / "pyappify-macos.yml").replace(target / "pyappify.yml")
     replace_once(target / "src/config.py", r'^version = ".+"', f'version = "{version}"')
     if wheel:
         replace_once(target / "requirements-macos.txt", r"^pyappify==.*$", str(wheel))
@@ -52,7 +55,7 @@ def main():
         parser.error("version must look like v1.2.0")
     wheel = args.pyappify_wheel.resolve(strict=True) if args.pyappify_wheel else None
     with tempfile.TemporaryDirectory(prefix="ok-script-app-") as temp:
-        source = Path(temp)
+        source = Path(temp) / "source"
         stage(source, args.version, wheel)
         command = ["node", args.action.resolve(strict=True) / "local.js", "--app-dir", source,
                    "--use_git_url", "false", "--package_update", "true", "--app_version", args.version,
