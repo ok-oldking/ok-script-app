@@ -47,6 +47,26 @@ For a release that already has a ZIP, run `mirrorchyan_uploading.yml` with the r
 
 Delete both MirrorChyan workflow files and remove the `Trigger MirrorChyanUploading` step from `build.yml`.
 
+## macOS (Apple Silicon)
+
+macOS packages use their own `pyappify-macos.yml` and `requirements-macos.txt`, so Windows builds are unaffected. You need macOS 14 or newer, local pyappify-action and PyAppify checkouts with macOS support, and a pyappify wheel with `MACOS_PACKAGE_API` (1.0.30 on PyPI lacks it). Run on the Mac:
+
+```bash
+python3 build_macos.py v1.2.0 --action ../pyappify-action --launcher ../pyappify \
+    --pyappify-wheel /path/to/pyappify-1.0.30-py3-none-any.whl
+```
+
+`pyappify_dist/` gets a full ZIP and an `-update.json` per profile. Upload both to the GitHub Release tagged with the same version. China and Global can both update incrementally from GitHub, and download the full ZIP when the server ignores ranges.
+
+MirrorChyan needs its own upload of the China ZIP. Add the macOS files to the Release, then run `mirrorchyan_uploading.yml` manually and select `macos`. The resource keeps the same RID with os `darwin` and arch `arm64`. Keep `os` and `arch` in `pyappify-macos.yml`. Without them MirrorChyan returns the Windows ZIP.
+
+The apps have no Developer ID signature or notarization, so Gatekeeper may block downloaded copies. Android devices need a separately installed `adb`. Regenerate the lock file after changing dependencies:
+
+```bash
+MACOSX_DEPLOYMENT_TARGET=14.0 uv pip compile pyproject.toml --extra macos --python-version 3.12 \
+    --python-platform aarch64-apple-darwin --no-header --output-file requirements-macos.txt
+```
+
 ## Push a Version Tag
 
 Commit and push the initialized project, then create a tag matching `v*`:

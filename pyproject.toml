@@ -13,6 +13,13 @@ qt = [
     "openvino-minimal",
     "ok-opencv-minimal",
 ]
+# Apple Silicon builds (build_macos.py). Windows stays on the qt extra.
+macos = [
+    "ok-script[adb,default,macos,ocr,qt]==3.0.39",
+    "pyappify[standalone]>=1.0.30",
+    "opencv-python",
+    "openvino",
+]
 # Compatibility alias: the web frontend was removed in ok-script 3.
 web = ["ok-script-app[qt]"]
 docs = [

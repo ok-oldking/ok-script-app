@@ -7,9 +7,9 @@ on:
         default: ''
         required: false
       artifact:
-        description: Upload both on release, or select one to backfill an existing tag
+        description: Upload both Windows files on release, or select one file for an existing tag
         type: choice
-        options: [both, setup, zip]
+        options: [both, setup, zip, macos]
         default: both
 
 jobs:
@@ -29,10 +29,15 @@ jobs:
             filename: 'ok-script-app-win32-China-full-*.zip'
             os: ''
             arch: ''
+          # Built locally with build_macos.py, so only uploaded when selected.
+          - artifact: macos
+            filename: 'ok-script-app-darwin-arm64-China-full-*.zip'
+            os: darwin
+            arch: arm64
 
     steps:
       - uses: MirrorChyan/uploading-action@v1
-        if: inputs.artifact == 'both' || inputs.artifact == matrix.artifact
+        if: inputs.artifact == matrix.artifact || (inputs.artifact == 'both' && matrix.artifact != 'macos')
         with:
           filetype: latest-release
           filename: ${{ matrix.filename }}

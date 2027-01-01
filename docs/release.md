@@ -47,6 +47,26 @@ China 支持 Mirror酱和 GitHub，Global 使用 GitHub。原版安装包继续�
 
 删除两个 MirrorChyan workflow 文件，并删除 `build.yml` 中的 `Trigger MirrorChyanUploading` 步骤。
 
+## macOS（Apple Silicon）
+
+macOS 包使用单独的 `pyappify-macos.yml` 和 `requirements-macos.txt`，不影响 Windows 构建。需要 macOS 14 或更高版本、支持 macOS 的本地 pyappify-action 和 PyAppify 检出，以及带 `MACOS_PACKAGE_API` 的 pyappify wheel（PyPI 上的 1.0.30 不支持）。在 Mac 上运行：
+
+```bash
+python3 build_macos.py v1.2.0 --action ../pyappify-action --launcher ../pyappify \
+    --pyappify-wheel /path/to/pyappify-1.0.30-py3-none-any.whl
+```
+
+`pyappify_dist/` 中每个 profile 有一个完整 ZIP 和一个 `-update.json`。两个文件都要上传到与版本号同名的 GitHub Release。China 与 Global 均可从 GitHub 增量更新，服务器不支持 Range 时自动下载完整 ZIP。
+
+Mirror酱需另外上传 China 的 ZIP：把 macOS 文件加入 Release 后，手动运行 `mirrorchyan_uploading.yml` 并选择 `macos`。该资源使用同一个 RID，但系统为 `darwin`，架构为 `arm64`。`pyappify-macos.yml` 中的 `os` 和 `arch` 不能省略，否则 Mirror酱会返回 Windows ZIP。
+
+生成的应用没有 Developer ID 签名和公证，下载后可能被 Gatekeeper 拦截。连接 Android 设备需要自行安装 `adb`。修改依赖后重新生成锁定文件：
+
+```bash
+MACOSX_DEPLOYMENT_TARGET=14.0 uv pip compile pyproject.toml --extra macos --python-version 3.12 \
+    --python-platform aarch64-apple-darwin --no-header --output-file requirements-macos.txt
+```
+
 ## 推送版本 tag
 
 提交并推送初始化结果，再创建符合 `v*` 规则的 tag：

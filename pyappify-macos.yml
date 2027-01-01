@@ -1,0 +1,28 @@
+# Apple Silicon packages. build_macos.py packages this file as pyappify.yml.
+name: "ok-script-app"
+icon: "icons/icon.png"
+profiles:
+  - name: "China"
+    main_script: "main.py"
+    requires_python: "3.12"
+    requirements: "requirements-macos.txt"
+    pip_args: "--no-deps"
+    update:
+      sources:
+        - type: mirrorchyan
+          rid: "ok-script-app"
+          # Required: without them this resource serves the Windows ZIP.
+          os: "darwin"
+          arch: "arm64"
+        - type: github
+          repo: "ok-oldking/ok-script-app"
+
+  - name: "Global"
+    main_script: "main.py"
+    requires_python: "3.12"
+    requirements: "requirements-macos.txt"
+    pip_args: "--no-deps"
+    update:
+      sources:
+        - type: github
+          repo: "ok-oldking/ok-script-app"
