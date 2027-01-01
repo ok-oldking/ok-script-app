@@ -49,16 +49,27 @@ China 支持 Mirror酱和 GitHub，Global 使用 GitHub。原版安装包继续�
 
 ## macOS（Apple Silicon）
 
-macOS 包使用单独的 `pyappify-macos.yml` 和 `requirements-macos.txt`，不影响 Windows 构建。需要 macOS 14 或更高版本、支持 macOS 的本地 pyappify-action 和 PyAppify 检出，以及带 `MACOS_PACKAGE_API` 的 pyappify wheel（PyPI 上的 1.0.30 不支持）。在 Mac 上运行：
+macOS 包使用单独的 `pyappify-macos.yml` 和 `requirements-macos.txt`，不影响 Windows 构建。需要 macOS 14 或更高版本、Node 20+、Python 3.11+ 和 PyYAML，以及同级目录中的 pyappify、pyappify-action 和 pyappify-python 检出，版本要求见 PyAppify 的 `docs/native-packaging.md`。在 Mac 上运行：
 
 ```bash
-python3 build_macos.py v1.2.0 --action ../pyappify-action --launcher ../pyappify \
-    --pyappify-wheel /path/to/pyappify-1.0.30-py3-none-any.whl
+python3 build_macos.py v1.2.0 --pyappify ../pyappify
 ```
 
-`pyappify_dist/` 中每个 profile 有一个完整 ZIP 和一个 `-update.json`。两个文件都要上传到与版本号同名的 GitHub Release。China 与 Global 均可从 GitHub 增量更新，服务器不支持 Range 时自动下载完整 ZIP。
+`pyappify_dist/mac-arm64/v1.2.0/assets/` 中每个 profile 有一个用于首次安装的 DMG、一个更新用的完整 ZIP 和一个 `-update.json`。China 与 Global 均可从 GitHub 增量更新，服务器不支持 Range 时自动下载完整 ZIP。
 
-Mirror酱需另外上传 China 的 ZIP：把 macOS 文件加入 Release 后，手动运行 `mirrorchyan_uploading.yml` 并选择 `macos`。该资源使用同一个 RID，但系统为 `darwin`，架构为 `arm64`。`pyappify-macos.yml` 中的 `os` 和 `arch` 不能省略，否则 Mirror酱会返回 Windows ZIP。
+只发布 macOS 版本时，不能触发 Windows 构建，也不能成为最新 Release：
+
+1. tag 指向的提交信息须包含 `[skip ci]`，这样推送 `v*` tag 不会运行 `build.yml`。
+2. 先创建草稿 Release 并上传 `assets/` 中的全部文件，再用 `gh release edit v1.2.0 --draft=false --latest=false` 发布。
+
+Mirror酱需另外上传 China 的文件，使用同一个 RID。手动运行 `mirrorchyan_uploading.yml`，填写 tag 并选择：
+
+| 选项 | 文件 | os | arch |
+| --- | --- | --- | --- |
+| `macos` | 更新用的 ZIP | `macos` | 留空 |
+| `macos-dmg` | DMG 安装包 | `macos` | `arm64` |
+
+然后用同一个 tag 运行 `mirrorchyan_release_note.yml`。Mirror酱会固定每个平台首次上传的类型。如果 `macos/arm64` 曾上传过 ZIP，需要先请 Mirror酱管理员把该平台改为全量更新，才能上传 DMG。
 
 生成的应用没有 Developer ID 签名和公证，下载后可能被 Gatekeeper 拦截。连接 Android 设备需要自行安装 `adb`。修改依赖后重新生成锁定文件：
 

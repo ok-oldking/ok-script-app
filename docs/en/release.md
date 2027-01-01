@@ -49,16 +49,27 @@ Delete both MirrorChyan workflow files and remove the `Trigger MirrorChyanUpload
 
 ## macOS (Apple Silicon)
 
-macOS packages use their own `pyappify-macos.yml` and `requirements-macos.txt`, so Windows builds are unaffected. You need macOS 14 or newer, local pyappify-action and PyAppify checkouts with macOS support, and a pyappify wheel with `MACOS_PACKAGE_API` (1.0.30 on PyPI lacks it). Run on the Mac:
+macOS packages use their own `pyappify-macos.yml` and `requirements-macos.txt`, so Windows builds are unaffected. You need macOS 14 or newer, Node 20+, Python 3.11+ with PyYAML, and pyappify, pyappify-action and pyappify-python checkouts next to each other. PyAppify's `docs/native-packaging.md` names the revisions. On the Mac, run:
 
 ```bash
-python3 build_macos.py v1.2.0 --action ../pyappify-action --launcher ../pyappify \
-    --pyappify-wheel /path/to/pyappify-1.0.30-py3-none-any.whl
+python3 build_macos.py v1.2.0 --pyappify ../pyappify
 ```
 
-`pyappify_dist/` gets a full ZIP and an `-update.json` per profile. Upload both to the GitHub Release tagged with the same version. China and Global can both update incrementally from GitHub, and download the full ZIP when the server ignores ranges.
+`pyappify_dist/mac-arm64/v1.2.0/assets/` then holds a DMG for the first installation, a full ZIP for updates and an `-update.json` for each profile. China and Global both update incrementally from GitHub and download the full ZIP if the server does not support Range.
 
-MirrorChyan needs its own upload of the China ZIP. Add the macOS files to the Release, then run `mirrorchyan_uploading.yml` manually and select `macos`. The resource keeps the same RID with os `darwin` and arch `arm64`. Keep `os` and `arch` in `pyappify-macos.yml`. Without them MirrorChyan returns the Windows ZIP.
+A release for macOS only must not start the Windows build or become the latest Release:
+
+1. The commit of the tag needs `[skip ci]` in its message, so that pushing the `v*` tag does not run `build.yml`.
+2. Create a draft Release, upload all files in `assets/`, then publish it with `gh release edit v1.2.0 --draft=false --latest=false`.
+
+MirrorChyan needs its own upload of the China files, under the same RID. Run `mirrorchyan_uploading.yml` manually with the tag and select:
+
+| Option | File | os | arch |
+| --- | --- | --- | --- |
+| `macos` | Update ZIP | `macos` | empty |
+| `macos-dmg` | DMG installer | `macos` | `arm64` |
+
+Then run `mirrorchyan_release_note.yml` with the same tag. MirrorChyan keeps the package type of a platform's first upload. If `macos/arm64` has ever received a ZIP, ask a MirrorChyan admin to switch that platform to full updates before uploading a DMG.
 
 The apps have no Developer ID signature or notarization, so Gatekeeper may block downloaded copies. Android devices need a separately installed `adb`. Regenerate the lock file after changing dependencies:
 

@@ -9,7 +9,7 @@ on:
       artifact:
         description: Upload both Windows files on release, or select one file for an existing tag
         type: choice
-        options: [both, setup, zip, macos]
+        options: [both, setup, zip, macos, macos-dmg]
         default: both
 
 jobs:
@@ -29,11 +29,12 @@ jobs:
             filename: 'ok-script-app-win32-China-full-*.zip'
             os: ''
             arch: ''
-          # Built locally with build_macos.py, so only uploaded when selected.
+          # Mac updates, built with build_macos.py and only uploaded when selected.
+          # Without arch: macos/arm64 is the DMG.
           - artifact: macos
-            filename: 'ok-script-app-darwin-arm64-China-full-*.zip'
-            os: darwin
-            arch: arm64
+            filename: 'ok-script-app-mac-arm64-China-full-*.zip'
+            os: macos
+            arch: ''
 
     steps:
       - uses: MirrorChyan/uploading-action@v1
@@ -51,3 +52,23 @@ jobs:
           repo: ok-script-app
           github_token: ${{ secrets.GITHUB_TOKEN }}
           upload_token: ${{ secrets.MirrorChyanUploadToken }}
+
+  # MirrorChyan refuses a DMG while macos/arm64 is set to incremental updates. The action
+  # would report that in a public issue, so this runs its upload script directly.
+  macos-dmg:
+    runs-on: ubuntu-latest
+    if: ${{ github.repository_owner == 'ok-oldking' && inputs.artifact == 'macos-dmg' }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: MirrorChyan/uploading-action
+          ref: 0d792b7437b9e7266cbf8396528576dd9caf0922
+      - env:
+          TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          UPLOAD_TOKEN: ${{ secrets.MirrorChyanUploadToken }}
+        run: |
+          file="ok-script-app-mac-arm64-China-$TAG.dmg"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$file"
+          python -m pip install -r python/requirements.txt
+          python python/upload.py ok-script-app "$TAG" macos arm64 stable "$UPLOAD_TOKEN" "$file"
